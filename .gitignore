@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+backend/dataset_audio/
+backend/dataset_download/
+test_*.mp4
+backend_handoff.zip
+frontend/
