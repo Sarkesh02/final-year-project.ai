@@ -1,9 +1,9 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from pathlib import Path
 from typing import List, Union
 
-import cv2# type: ignore[import-not-found]
+import cv2  # type: ignore[import-not-found]
 from PIL import Image
 
 FACE_CASCADE = cv2.CascadeClassifier(

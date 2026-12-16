@@ -1,27 +1,28 @@
-from __future__ import annotations
-
-from fastapi import FastAPI
+﻿from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routes.detection import router as detection_router
+from app.routes import detection
 
 app = FastAPI(
-    title="Multi-Modal Deepfake Detection API",
-    description="Combines Visual (ResNet18), Frequency (2D-FFT CNN), and Temporal (Bi-GRU) models.",
-    version="1.0.0",
+    title="Multi-Modal Deepfake Forensics API",
+    description="Supports Image-Only, Video-Only, Audio-Only, and Combined Audio+Video detection with quality gating and automatic blur refinement.",
+    version="2.0.0",
 )
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-app.include_router(detection_router)
+app.include_router(detection.router)
 
 
-@app.get("/health")
-def health_check() -> dict[str, str]:
-    return {"status": "ok", "models": "visual, frequency, temporal"}
+@app.get("/")
+def root():
+    return {
+        "status": "online",
+        "docs_url": "/docs",
+        "rules_url": "/api/rules",
+    }

@@ -1,10 +1,10 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import base64
 from io import BytesIO
 from typing import Tuple
 
-import cv2# type: ignore[import-not-found]
+import cv2  # type: ignore[import-not-found]
 import numpy as np
 from PIL import Image
 import torch
